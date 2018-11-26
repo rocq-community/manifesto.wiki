@@ -54,7 +54,7 @@ for coq-community projects.
 Note that the actual `.travis.yml` is actually more complex because it also contains
 logic to test the `opam` file.
 
-## Simpler setup ##
+## Simpler setup when not testing Coq's development branch ##
 
 The very long line `nix-build --argstr coq-version-or-url "$COQ" --extra-substituters https://coq.cachix.org --trusted-public-keys "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= coq.cachix.org-1:Jgt0DwGAUo+wpxCM52k2V+E0hLoOzFPzvg94F65agtI="` includes logic for fetching binaries for the development version of Coq from https://coq.cachix.org. Without it, the line would just be `nix-build --argstr coq-version-or-url "$COQ"` but the development version of Coq would be built every time CI is run. If you don't need to test the development version, the logic can thus be reduced to the following:
 
@@ -96,6 +96,43 @@ pkgs.stdenv.mkDerivation {
 
   installFlags = "COQLIB=$(out)/lib/coq/${coq.coq-version}/";
 }
+```
+
+## Pinning the tested development version
+
+If your project is meant to be tested with the development version of Coq but you
+do not plan to be especially reactive to update it when it breaks, one big advantage
+of setting up CI with Nix over other solutions is that you can pin the tested version
+to the latest commit for which the build is known to pass, and still benefit from
+the cached binaries!
+
+To do so, simply replace the line
+
+```yml
+- COQ=https://github.com/coq/coq/tarball/master
+```
+
+with
+
+```yml
+- COQ=https://github.com/coq/coq/tarball/d6a5375460
+```
+
+You may also add a default value to the `coq-version-or-url` argument from
+`default.nix` as such:
+
+```nix
+{ pkgs ? (import <nixpkgs> {}), coq-version-or-url ? "https://github.com/coq/coq/tarball/d6a5375460", shell ? false }:
+```
+
+in which case (and assuming you're only testing this version), you could
+simplify the `.travis.yml` configuration file to:
+
+```yml
+language: nix
+
+script:
+- nix-build --extra-substituters https://coq.cachix.org --trusted-public-keys "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= coq.cachix.org-1:Jgt0DwGAUo+wpxCM52k2V+E0hLoOzFPzvg94F65agtI="
 ```
 
 ## Learning more
