@@ -143,7 +143,7 @@ script:
   [Travis docs](https://docs.travis-ci.com/user/languages/nix/) and
   the [Travis page from the Nix wiki](https://nixos.wiki/wiki/Nix_on_Travis).
 
-## Alternative setup
+## Alternative setup and comparison
 
 An alternative method for setting up Continuous Integration for Coq projects
 is to use the opam + Docker setup described at:
@@ -151,3 +151,15 @@ is to use the opam + Docker setup described at:
 
 Both setups are equally encouraged and may be used by projects from both
 inside and outside coq-community.
+The respective advantages of the two setups are summarized below.
+
+### Advantages of Nix CI
+
+* The development version of Coq available for Nix CI is updated more frequently (several times per day) than Docker-Coq's nightly build;
+* Beyond the ability to perform automated testing against stable releases and the latest `master` version of Coq, Nix allows one to [pin the tested development version](https://github.com/coq-community/manifesto/wiki/Continuous-Integration-with-Nix#pinning-the-tested-development-version).
+
+### Advantages of Docker-Coq CI
+
+* [Docker-Coq](https://github.com/coq-community/docker-coq/wiki) provides an opam2 environment with Coq pre-built (and `sudo apt-get` available);
+* Coq is pre-built using *two* different compilers, currently both 4.05.0 and 4.07.0+flambda (which could be useful especially for plugin developers or benchmarks, or possibly for other applications) while the Nix setup provides only one Coq pre-built with OCaml 4.06.1;
+* Docker-Coq may be more easy to setup for projects built on GitLab CI, given its native Docker support, while Travis CI is more "Docker-agnostic" (in particular, the configuration file [docker-coq-gitlab-ci-demo-1/.gitlab-ci.yml](https://gitlab.com/erikmd/docker-coq-gitlab-ci-demo-1/blob/master/.gitlab-ci.yml) appears to be less cumbersome than its Travis CI counterpart [docker-coq-travis-ci-demo-1/.travis-ci.yml](https://github.com/erikmd/docker-coq-travis-ci-demo-1/blob/master/.travis.yml))
