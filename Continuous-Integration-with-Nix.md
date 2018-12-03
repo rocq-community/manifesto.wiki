@@ -142,6 +142,8 @@ script:
 - To learn more about Travis + Nix, you may read the
   [Travis docs](https://docs.travis-ci.com/user/languages/nix/) and
   the [Travis page from the Nix wiki](https://nixos.wiki/wiki/Nix_on_Travis).
+- To learn more about the uses the `default.nix` file, you may read
+  [[Developing and debugging with Nix]].
 
 ## Alternative setup and comparison
 
