@@ -70,9 +70,9 @@ getting merged.
 
 ## OPAM packages
 
-It is advised that, as a minimum, OPAM packages for project releases are submitted to the `released` repository in the Coq OPAM archive. This ensures that a release can be easily installed by users of a stable Coq version.
+It is advised that, as a minimum, OPAM packages for project releases are submitted to the `released` repository in the [Coq OPAM archive](https://github.com/coq/opam-coq-archive). This ensures that a release can be easily installed by users of a stable Coq version.
 
-Adding a new OPAM package is done by submitting pull requests to [the archive](https://github.com/coq/opam-coq-archive) with an appropriate `opam` file. When submitting a package for a release, be sure to include the date of the release under the `tags` attribute in the `opam` file. For example, if the release was on July 24, 2018, `tags` for a project may be defined as:
+Adding a new OPAM package is done by submitting pull requests to the Coq OPAM archive with an appropriate `opam` file. When submitting a package for a release, be sure to include the date of the release under the `tags` field in the `opam` file. For example, if the release of a project was on July 24, 2018, `tags` may be defined as:
 ```
 tags: [
   "keyword:canonical structures"
