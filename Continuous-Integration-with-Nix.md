@@ -6,7 +6,7 @@ Creating a `.travis.yml` file with the following content:
 language: nix
 
 script:
-- nix-build --argstr coq-version-or-url "$COQ" --extra-substituters https://coq.cachix.org --trusted-public-keys "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= coq.cachix.org-1:Jgt0DwGAUo+wpxCM52k2V+E0hLoOzFPzvg94F65agtI="
+- nix-build --argstr coq-version-or-url "$COQ" --extra-substituters https://coq.cachix.org --trusted-public-keys "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= coq.cachix.org-1:5QW/wwEnD+l2jvN6QRbRRsa4hBHG3QiQQ26cxu1F5tI="
 
 env:
 - COQ=https://github.com/coq/coq/tarball/master
@@ -56,7 +56,7 @@ logic to test the `opam` file.
 
 ## Simpler setup when not testing Coq's development branch ##
 
-The very long line `nix-build --argstr coq-version-or-url "$COQ" --extra-substituters https://coq.cachix.org --trusted-public-keys "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= coq.cachix.org-1:Jgt0DwGAUo+wpxCM52k2V+E0hLoOzFPzvg94F65agtI="` includes logic for fetching binaries for the development version of Coq from https://coq.cachix.org. Without it, the line would just be `nix-build --argstr coq-version-or-url "$COQ"` but the development version of Coq would be built every time CI is run. If you don't need to test the development version, the logic can thus be reduced to the following:
+The very long line `nix-build --argstr coq-version-or-url "$COQ" --extra-substituters https://coq.cachix.org --trusted-public-keys "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= coq.cachix.org-1:5QW/wwEnD+l2jvN6QRbRRsa4hBHG3QiQQ26cxu1F5tI="` includes logic for fetching binaries for the development version of Coq from https://coq.cachix.org. Without it, the line would just be `nix-build --argstr coq-version-or-url "$COQ"` but the development version of Coq would be built every time CI is run. If you don't need to test the development version, the logic can thus be reduced to the following:
 
 ```yml
 language: nix
@@ -132,7 +132,7 @@ simplify the `.travis.yml` configuration file to:
 language: nix
 
 script:
-- nix-build --extra-substituters https://coq.cachix.org --trusted-public-keys "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= coq.cachix.org-1:Jgt0DwGAUo+wpxCM52k2V+E0hLoOzFPzvg94F65agtI="
+- nix-build --extra-substituters https://coq.cachix.org --trusted-public-keys "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= coq.cachix.org-1:5QW/wwEnD+l2jvN6QRbRRsa4hBHG3QiQQ26cxu1F5tI="
 ```
 
 ## Learning more
