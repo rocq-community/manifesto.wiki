@@ -9,7 +9,7 @@ script:
 - nix-build --argstr coq-version-or-url "$COQ" --extra-substituters https://coq.cachix.org --trusted-public-keys "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= coq.cachix.org-1:5QW/wwEnD+l2jvN6QRbRRsa4hBHG3QiQQ26cxu1F5tI="
 
 env:
-- COQ=https://github.com/coq/coq/tarball/master
+- COQ=https://github.com/coq/coq-on-cachix/tarball/master
 - COQ=8.9
 - COQ=8.8
 ```
@@ -53,6 +53,8 @@ This is the essential part of the setup that is proposed in
 for coq-community projects.
 Note that the actual `.travis.yml` is actually more complex because it also contains
 logic to test the `opam` file.
+
+See also [Nix on the Coq wiki](https://github.com/coq/coq/wiki/Nix).
 
 ## Simpler setup when not testing Coq's development branch ##
 
@@ -109,7 +111,7 @@ the cached binaries!
 To do so, simply replace the line
 
 ```yml
-- COQ=https://github.com/coq/coq/tarball/master
+- COQ=https://github.com/coq/coq-on-cachix/tarball/master
 ```
 
 with
