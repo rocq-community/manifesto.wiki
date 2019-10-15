@@ -44,6 +44,10 @@ It is in fact more powerful than just CI and can automate many things.
 We should explore it as this might provide an even easier way to set up CI in a coq-community project.
 It relies on Docker images, so this should make it easy to port the Docker + opam setup, but also the Nix setup (using a NixOS Docker image).
 
+EDIT: in https://github.com/coq-community/templates/issues/1#issuecomment-541896329, **@liyishuai** said:
+
+> I've also tried GitHub Actions, resulting in frustrations, as it doesn't support starting from a Coq docker.
+
 ## Backups (cf. [#76](https://github.com/coq-community/manifesto/issues/76))
 
 We already back-up coq-community repositories on GitLab, but this is not done automatically when a new project is added. It should be automated, and the easiest way is probably to add this to @coqbot.
