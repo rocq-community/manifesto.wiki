@@ -5,19 +5,19 @@ The recommended way of automating this is to have a top-level makefile called `M
 Here is an example top-level makefile:
 ```make
 all: Makefile.coq
-        +$(MAKE) -f Makefile.coq all
+        @+$(MAKE) -f Makefile.coq all
 
 clean: Makefile.coq
-        +$(MAKE) -f Makefile.coq cleanall
-        rm -f Makefile.coq Makefile.coq.conf
+        @+$(MAKE) -f Makefile.coq cleanall
+        @rm -f Makefile.coq Makefile.coq.conf
 
 Makefile.coq: _CoqProject
         $(COQBIN)coq_makefile -f _CoqProject -o Makefile.coq
 
-_CoqProject Makefile: ;
+force _CoqProject Makefile: ;
 
-%: Makefile.coq
-        +$(MAKE) -f Makefile.coq $@
+%: Makefile.coq force
+        @+$(MAKE) -f Makefile.coq $@
 
-.PHONY: all clean
+.PHONY: all clean force
 ```
