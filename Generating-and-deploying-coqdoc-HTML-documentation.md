@@ -39,7 +39,7 @@ We assume all deployed HTML lives in the `docs` directory. The contents is gener
 ```
 make docs
 ```
-Then, commit and push all files in the `docs` directory. Finally, enable GitHub Pages for the `docs` for your GitHub project (under Settings).
+Then, commit and push all files in the `docs` directory. Finally, enable GitHub Pages for the `docs` directory for your GitHub project (under Settings on GitHub).
 
 ## Example project
 
