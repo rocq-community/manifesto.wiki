@@ -49,7 +49,7 @@ pkgs.stdenv.mkDerivation {
 allows to setup Continuous Integration on Travis using Nix.
 
 This is the essential part of the setup that is proposed in
-[`templates/`](https://github.com/coq-community/manifesto/tree/master/templates)
+[`templates/`](https://github.com/coq-community/templates/tree/master)
 for coq-community projects.
 Note that the actual `.travis.yml` is actually more complex because it also contains
 logic to test the `opam` file.
