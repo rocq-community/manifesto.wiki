@@ -8,3 +8,4 @@ This is an attempt at a list of such disused formalizations of mathematics in Co
 - Feuerbach's Theorem: [website](http://www-sop.inria.fr/marelle/CertiGeo/feuerbach.html)
 - Product of Segments of Chords: [website](http://www-sop.inria.fr/marelle/CertiGeo/chords.html)
 - Puiseux's Theorem (2017): [code](https://gforge.inria.fr/plugins/scmgit/cgi-bin/gitweb.cgi?p=puiseuxth/puiseuxth.git;a=blob;f=coq/Puiseux.v;h=af46c812b5cb9527d82570db34e5a8bdd703fceb;hb=HEAD)
+- Correctness of the AKS prime algorithm (2008): [paper](http://flaviomoura.info/files/sbmf08.pdf), [code](http://flaviomoura.info/files/aks.tar.gz)
