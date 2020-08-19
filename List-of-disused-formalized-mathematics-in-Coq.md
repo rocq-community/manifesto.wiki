@@ -1,4 +1,4 @@
-# List of disused formalized Coq mathematics
+# List of disused formalized mathematics in Coq
 
 A lot of mathematics has been formalized in Coq, but unless it ends up in a maintained library, it generally becomes incompatible with the latest stable version of Coq quickly. This hinders incremental progress in formalizing a coherent body of useful mathematics, and may lead to wasted re-formalization effort and obscurity for pioneering researchers.
 
