@@ -8,3 +8,4 @@ This is an attempt at a list of such disused formalizations of mathematics in Co
 - Feuerbach's Theorem: [website](http://www-sop.inria.fr/marelle/CertiGeo/feuerbach.html)
 - Product of Segments of Chords: [website](http://www-sop.inria.fr/marelle/CertiGeo/chords.html)
 - Correctness of the AKS prime algorithm (2008): [paper](http://flaviomoura.info/files/sbmf08.pdf), [code](http://flaviomoura.info/files/aks.tar.gz)
+- Lindemann-Weierstrass theorem: [code](https://github.com/Sobernard/Lindemann)
