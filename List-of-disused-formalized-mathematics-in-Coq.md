@@ -13,3 +13,4 @@ This is an attempt at a list of such disused formalizations of mathematics in Co
 - Certificates for Gröbner bases: [code](http://www-sop.inria.fr/marelle/Loic.Pottier/gb-keappa.tgz), [paper](https://arxiv.org/abs/1007.3615)
 - Homology and Persistent Homology: [code](https://wiki.portal.chalmers.se/cse/uploads/ForMath/persistent_homology.tar.gz), [paper](https://arxiv.org/abs/1209.1905)
 - Dynamic logic of common knowledge (2007): [paper](https://arxiv.org/abs/0712.3146), [file](http://perso.ens-lyon.fr/pierre.lescanne/COQ/EpistemicLogic.v8), [file](http://perso.ens-lyon.fr/pierre.lescanne/COQ/EpistemicAndDynamicLogic.v)
+- Infinite extensive games (2011): [paper](https://arxiv.org/abs/0805.1798), [code](http://perso.ens-lyon.fr/pierre.lescanne/COQ/ER/SCRIPTS/) 
