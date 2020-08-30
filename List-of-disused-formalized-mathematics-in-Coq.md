@@ -11,4 +11,4 @@ This is an attempt at a list of such disused formalizations of mathematics in Co
 - Lindemann-Weierstrass theorem: [code](https://github.com/Sobernard/Lindemann)
 - Quadratic reciprocity: [code](https://github.com/Ekdohibs/coq-proofs)
 - Certificates for Gröbner bases: [code](http://www-sop.inria.fr/marelle/Loic.Pottier/gb-keappa.tgz), [paper](https://arxiv.org/abs/1007.3615)
-- Persistent Homology: [code](https://wiki.portal.chalmers.se/cse/uploads/ForMath/persistent_homology.tar.gz), [paper](https://arxiv.org/abs/1209.1905)
+- Homology and Persistent Homology: [code](https://wiki.portal.chalmers.se/cse/uploads/ForMath/persistent_homology.tar.gz), [paper](https://arxiv.org/abs/1209.1905)
