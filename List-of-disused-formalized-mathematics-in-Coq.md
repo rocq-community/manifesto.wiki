@@ -8,7 +8,7 @@ This is an attempt at a list of such disused formalizations of mathematics in Co
 - Feuerbach's Theorem: [website](http://www-sop.inria.fr/marelle/CertiGeo/feuerbach.html)
 - Product of Segments of Chords: [website](http://www-sop.inria.fr/marelle/CertiGeo/chords.html)
 - Correctness of the AKS prime algorithm (2008): [paper](http://flaviomoura.info/files/sbmf08.pdf), [code](http://flaviomoura.info/files/aks.tar.gz)
-- Lindemann-Weierstrass theorem: [code](https://github.com/Sobernard/Lindemann)
+- Lindemann-Weierstrass theorem: [code](https://github.com/Sobernard/Lindemann), [paper](https://hal.inria.fr/hal-01647563/document)
 - Quadratic reciprocity: [code](https://github.com/Ekdohibs/coq-proofs)
 - Certificates for Gröbner bases: [code](http://www-sop.inria.fr/marelle/Loic.Pottier/gb-keappa.tgz), [paper](https://arxiv.org/abs/1007.3615)
 - Homology and Persistent Homology: [code](https://wiki.portal.chalmers.se/cse/uploads/ForMath/persistent_homology.tar.gz), [paper](https://arxiv.org/abs/1209.1905)
