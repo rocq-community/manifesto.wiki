@@ -26,7 +26,7 @@ We describe the structure in more detail below.
 
 ### `meta.yml`
 
-The `meta.yml` file keeps the project's description and: metadata and can be
+The `meta.yml` file keeps the project's description and metadata and can be
 used to automatically generate the `README.md` file, CI configuration file(s),
 the [Dune][dune] build system's file and the [opam][opam] package manager
 file(s). To generate the aforementioned files, use
