@@ -152,7 +152,7 @@ CI.
 
 ### `dune-project` and `theories/dune`
 
-Recent versions of Coq support [building Coq projects][refman-dune] usign the
+Recent versions of Coq support [building Coq projects][refman-dune] using the
 Dune build system. The `dune-project` file usually resides at the project's root
 and contains the so-called stanzas (directives) defining at the large scale how
 to build the project.
