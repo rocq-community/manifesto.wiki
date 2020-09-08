@@ -142,6 +142,10 @@ executable installation instructions to use with opam. Because the metadata
 tends to be copied into several places, we recommend to keep it in the
 `meta.yml` file and autogenerate `coq-project-name.opam` from it.
 
+To learn how to publish a package on opam please check out [this page][opam-packaging].
+
+[opam-packaging]: https://coq.inria.fr/opam-packaging.html
+
 ### `default.nix`
 
 The `default.nix` file has the same kind of dependency and build information as
