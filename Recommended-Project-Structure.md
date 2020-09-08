@@ -49,7 +49,7 @@ and style for the community projects.
 
 ### `CHANGELOG.md`
 
-This file documents the project's changes during development/maintanence. We
+This file documents the project's changes during development/maintenance. We
 recommend following the recommendations in [keep a changelog](https://keepachangelog.com/en/1.0.0).
 
 ### `LICENSE.md`
