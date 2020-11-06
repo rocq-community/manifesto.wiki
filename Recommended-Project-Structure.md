@@ -16,8 +16,8 @@ The recommended project directory structure is as follows:
 ├── default.nix
 ├── dune-project
 ├── meta.yml
-└── theories/
-    └── theories/dune
+├── theories/
+└── theories/dune
 ```
 
 We describe the structure in more detail below. 
