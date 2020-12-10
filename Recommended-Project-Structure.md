@@ -6,18 +6,24 @@ The recommended project directory structure is as follows:
 
 ```
 .
-├── .travis.yml
+├── .github
+│   └── workflows
+│       └── coq-action.yml
 ├── CHANGELOG.md
 ├── LICENSE.md
 ├── Makefile
+├── Makefile.coq.local
 ├── README.md
 ├── _CoqProject
 ├── coq-project-name.opam
 ├── default.nix
 ├── dune-project
 ├── meta.yml
-├── theories/
-└── theories/dune
+└── theories
+    ├── dune
+    ├── foo.v
+    ├── bar.v
+    └── index.md
 ```
 
 We describe the structure in more detail below. 
@@ -51,6 +57,7 @@ and style for the community projects.
 
 This file documents the project's changes during development/maintenance. We
 recommend following the recommendations in [keep a changelog](https://keepachangelog.com/en/1.0.0).
+One might find helpful the following online commit message [linter tool](https://commitlint.io).
 
 ### `LICENSE.md`
 
@@ -61,18 +68,18 @@ licenses, see [our FAQ][faq] for more detail.
 [mpl2]: https://choosealicense.com/licenses/mpl-2.0
 [faq]: https://github.com/coq-community/manifesto#faq
 
-### `.travis.yml`
+### `.github/workflows/coq-action.yml`
 
-We recommend using [Travis CI][travis-ci] for continuous integration and
-generate the `.travis.yml` CI configuration file using the `meta.yml` file.
+We recommend using [GitHub Actions][github-actions] for continuous integration and
+generate the `coq-action.yml` CI configuration file using the `meta.yml` file.
 
-[travis-ci]: https://travis-ci.com
+[github-actions]: https://github.com/features/actions
 
 ### `theories/`
 
 By convention, the project's Coq files are located in the `theories` directory.
 
-### `Makefile`
+### `Makefile` and `Makefile.coq.local`
 
 For many Coq projects `Makefile` can be as simple as following one:
 
@@ -99,8 +106,14 @@ This `Makefile` can be reused as-is due to the `coq_makefile` utility taking
 care of the building process. The `coq_makefile` utility is a part of the
 standard Coq distribution. It uses the information in the `_CoqProject` file
 (see below) to generate on-the-fly the files needed for `make` utility to work.
-See the [reference manual][refman-coq_makefile] for extra detail on this, including how
-to configure the `coq_makefile`-based build system.
+
+An optional file `CoqMakefile.local` can be provided by the user in order to
+extend `CoqMakefile`. In particular, one can declare custom actions to be performed
+before or after the build process. Similarly one can customize the install
+target or even provide new targets.
+
+See the [reference manual][refman-coq_makefile] for extra detail on this,
+including how to configure the `coq_makefile`-based build system.
 
 [refman-coq_makefile]: https://coq.github.io/doc/v8.12/refman/practical-tools/utilities.html#building-a-coq-project-with-coq-makefile
 
