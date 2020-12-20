@@ -8,7 +8,7 @@ The recommended project directory structure is as follows:
 .
 ├── .github
 │   └── workflows
-│       └── coq-action.yml
+│       └── action.yml
 ├── CHANGELOG.md
 ├── LICENSE.md
 ├── Makefile
