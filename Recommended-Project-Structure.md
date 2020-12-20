@@ -22,8 +22,7 @@ The recommended project directory structure is as follows:
 └── theories
     ├── dune
     ├── foo.v
-    ├── bar.v
-    └── index.md
+    └── bar.v
 ```
 
 We describe the structure in more detail below. 
