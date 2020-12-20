@@ -8,7 +8,8 @@ The recommended project directory structure is as follows:
 .
 ├── .github
 │   └── workflows
-│       └── action.yml
+│       ├── action-foo.yml
+│       └── action-bar.yml
 ├── CHANGELOG.md
 ├── LICENSE.md
 ├── Makefile
