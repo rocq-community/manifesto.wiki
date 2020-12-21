@@ -68,10 +68,10 @@ licenses, see [our FAQ][faq] for more detail.
 [mpl2]: https://choosealicense.com/licenses/mpl-2.0
 [faq]: https://github.com/coq-community/manifesto#faq
 
-### `.github/workflows/coq-action.yml`
+### `.github/workflows/*.yml`
 
 We recommend using [GitHub Actions][github-actions] for continuous integration and
-generate the `coq-action.yml` CI configuration file using the `meta.yml` file.
+generating files like `docker-action.yml` for CI configuration using the `meta.yml` file.
 
 [github-actions]: https://github.com/features/actions
 
