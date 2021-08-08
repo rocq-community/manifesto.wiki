@@ -1,106 +1,69 @@
-## Generic setup
+There are two supported methods to set up continuous integration (CI) with Nix.
 
-Creating a `.travis.yml` file with the following content:
+## Using the [templates][]
 
-```yml
-language: nix
+You can generate a lightweight CI setup to test your Coq project with both released versions and development versions of Coq using the [templates][].
 
-script:
-- nix-build --argstr coq-version-or-url "$COQ" --extra-substituters https://coq.cachix.org --trusted-public-keys "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= coq.cachix.org-1:5QW/wwEnD+l2jvN6QRbRRsa4hBHG3QiQQ26cxu1F5tI="
+[templates]: https://github.com/coq-community/templates
 
-env:
-- COQ=https://github.com/coq/coq-on-cachix/tarball/master
-- COQ=8.9
-- COQ=8.8
-```
+This method is only supported if either:
 
-and a `default.nix` file with the following content:
+- your project is already available in nixpkgs (cf. https://github.com/NixOS/nixpkgs/tree/nixpkgs-unstable/pkgs/development/coq-modules);
+- your project has no extra dependencies and builds with the standard method (`coq_makefile` with a `_CoqProject` file).
 
-```nix
-{ pkgs ? (import <nixpkgs> {}), coq-version-or-url, shell ? false }:
+In this case, follow these steps:
 
-let
-  coq-version-parts = builtins.match "([0-9]+).([0-9]+)" coq-version-or-url;
-  coqPackages =
-    if coq-version-parts == null then
-      pkgs.mkCoqPackages (import (fetchTarball coq-version-or-url) {})
-    else
-      pkgs."coqPackages_${builtins.concatStringsSep "_" coq-version-parts}";
-in
+1. Create a `meta.yml` file with the following fields:
 
-with coqPackages;
+- `nix: true`: required to generate Nix CI configuration.
+- One of `action: true` (GitHub Actions) or `travis: true` should be provided. Note that, at the moment, the template for GitHub Actions supports uploading to Cachix, but the template for Travis CI doesn't. For coq-community projects, GitHub Actions is recommended and Travis CI is disabled.
+- `shortname`: this field is required and in case the package is available on nixpkgs, it should use the same (attribute) name (casing matters).
+- `tested_coq_nix_versions`: a list of versions to test. If this field is not provided, the `master` branch of Coq will be tested (only works as is if the project has no extra dependencies). See [`ref.yml`][] for a precise and complete reference of what to provide in this list.
+- `cachix`: optional list of Cachix caches to use. The default includes `coq`, `coq-community` and `math-comp`. It is also possible to enable pushing to a cache from GitHub Actions if the `CACHIX_AUTH_TOKEN` secret variable is set. See [`ref.yml`][].
 
-pkgs.stdenv.mkDerivation {
+[`ref.yml`]: https://github.com/coq-community/templates/blob/master/ref.yml
 
-  name = "my-project-name";
+### Examples
 
-  propagatedBuildInputs = [
-    coq
-    # list other dependencies, for instance:
-    ssreflect
-  ];
+These are real world extracts from `meta.yml` files.
 
-  src = if shell then null else ./.;
+- AAC Tactics (Coq plugin, its `master` branch is only compatible with Coq's `master` branch, no extra dependencies):
 
-  installFlags = "COQLIB=$(out)/lib/coq/${coq.coq-version}/";
-}
-```
+  ```yml
+  shortname: aac-tactics
+  nix: true
+  action: true
+  ```
 
-allows to setup Continuous Integration on Travis using Nix.
+- Huffman (Coq library supporting a range of Coq versions, not packaged in nixpkgs but no extra dependencies):
 
-This is the essential part of the setup that is proposed in
-[`templates/`](https://github.com/coq-community/templates/tree/master)
-for coq-community projects.
-Note that the actual `.travis.yml` is actually more complex because it also contains
-logic to test the `opam` file.
+  ```yml
+  shortname: huffman
+  nix: true
+  action: true
+  tested_coq_nix_versions:
+  - coq_version: 'master'
+  - coq_version: 'v8.14'
+  ```
 
-See also [Nix on the Coq wiki](https://github.com/coq/coq/wiki/Nix).
+- Reglang (Coq library supporting a range of Coq versions, depends on mathcomp-ssreflect):
 
-## Simpler setup when not testing Coq's development branch ##
+  ```yml
+  shortname: reglang
+  nix: true
+  action: true
+  tested_coq_nix_versions:
+  - coq_version: 'master'
+    extra_dev_dependencies:
+    - nix_name: mathcomp
+  - coq_version: 'v8.14'
+    extra_dev_dependencies:
+    - nix_name: mathcomp
+  - coq_version: '8.13'
+  ci_cron_schedule: '20 4 * * *'
+  ```
 
-The very long line `nix-build --argstr coq-version-or-url "$COQ" --extra-substituters https://coq.cachix.org --trusted-public-keys "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= coq.cachix.org-1:5QW/wwEnD+l2jvN6QRbRRsa4hBHG3QiQQ26cxu1F5tI="` includes logic for fetching binaries for the development version of Coq from https://coq.cachix.org. Without it, the line would just be `nix-build --argstr coq-version-or-url "$COQ"` but the development version of Coq would be built every time CI is run. If you don't need to test the development version, the logic can thus be reduced to the following:
-
-```yml
-language: nix
-
-script:
-- nix-build --argstr coq-version-or-url "$COQ"
-
-env:
-- COQ=8.9
-- COQ=8.8
-```
-
-And if your project depends on a very specific version of Coq, you may even hard-code it, which would give a trivial `.travis.yml` file:
-
-```yml
-language: nix
-```
-
-and a reduced `default.nix`:
-
-```nix
-{ pkgs ? (import <nixpkgs> {}), shell ? false }:
-
-with pkgs.coqPackages_8_9;
-
-pkgs.stdenv.mkDerivation {
-
-  name = "my-project-name";
-
-  propagatedBuildInputs = [
-    coq
-    # list other dependencies, for instance:
-    ssreflect
-  ];
-
-  src = if shell then null else ./.;
-
-  installFlags = "COQLIB=$(out)/lib/coq/${coq.coq-version}/";
-}
-```
-
-## Pinning the tested development version
+### Pinning the tested development version / using unmerged branches and pull requests
 
 If your project is meant to be tested with the development version of Coq but you
 do not plan to be especially reactive to update it when it breaks, one big advantage
@@ -108,48 +71,37 @@ of setting up CI with Nix over other solutions is that you can pin the tested ve
 to the latest commit for which the build is known to pass, and still benefit from
 the cached binaries!
 
-To do so, simply replace the line
+Here is how to pin CI with commit hash `d6a5375460`:
 
 ```yml
-- COQ=https://github.com/coq/coq-on-cachix/tarball/master
+tested_coq_nix_versions:
+- coq_version: 'coq:d6a5375460'
 ```
 
-with
+You can also use an unmerged branch like this:
 
 ```yml
-- COQ=https://github.com/coq/coq/tarball/d6a5375460
+tested_coq_nix_versions:
+- coq_version: 'owner:branch'
 ```
 
-You may also add a default value to the `coq-version-or-url` argument from
-`default.nix` as such:
-
-```nix
-{ pkgs ? (import <nixpkgs> {}), coq-version-or-url ? "https://github.com/coq/coq/tarball/d6a5375460", shell ? false }:
-```
-
-in which case (and assuming you're only testing this version), you could
-simplify the `.travis.yml` configuration file to:
+Or an unmerged PR like this:
 
 ```yml
-language: nix
-
-script:
-- nix-build --extra-substituters https://coq.cachix.org --trusted-public-keys "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= coq.cachix.org-1:5QW/wwEnD+l2jvN6QRbRRsa4hBHG3QiQQ26cxu1F5tI="
+tested_coq_nix_versions:
+- coq_version: '#12345'
 ```
 
-## Learning more
+## Installing the [Coq Nix Toolbox][]
 
-- To learn more about Nix, you may read the [Nix](https://nixos.org/nix/manual/)
-  and the [nixpkgs](https://nixos.org/nixpkgs/manual/) manuals.
-- To learn more about Travis + Nix, you may read the
-  [Travis docs](https://docs.travis-ci.com/user/languages/nix/) and
-  the [Travis page from the Nix wiki](https://nixos.wiki/wiki/Nix_on_Travis).
-- To learn more about the uses the `default.nix` file, you may read
-  [[Developing and debugging with Nix]].
+To take full benefit of Nix, not just in CI but also to use it locally, it is recommended to install the [Coq Nix Toolbox][].
+It contains a command to generate a GitHub Actions workflow that will even test the reverse dependencies of your project (the projects that depend on yours).
+
+[Coq Nix Toolbox]: https://github.com/coq-community/coq-nix-toolbox
 
 ## Alternative setup and comparison
 
-An alternative method for setting up Continuous Integration for Coq projects
+An alternative method for setting up CI for Coq projects
 is to use the opam + Docker setup described at:
 <https://github.com/coq-community/docker-coq/wiki/CI-setup>
 
@@ -159,11 +111,10 @@ The respective advantages of the two setups are summarized below.
 
 ### Advantages of Nix CI
 
-* Beyond the ability to perform automated testing against stable releases and the latest `master` version of Coq, Nix allows one to [pin the tested development version](https://github.com/coq-community/manifesto/wiki/Continuous-Integration-with-Nix#pinning-the-tested-development-version).
+* Beyond the ability to perform automated testing against stable releases and the latest `master` version of Coq, Nix allows one to [pin the tested development version](https://github.com/coq-community/manifesto/wiki/Continuous-Integration-with-Nix#pinning-the-tested-development-version) or to use any unmerged branch or pull request.
+* Everything that is uploaded to Cachix is only built once.
 
 ### Advantages of Docker-Coq CI
 
-* Like for Nix, the Docker-Coq image `coqorg/coq:dev` is automatically rebuilt after each push in the `master` branch of Coq.
 * [Docker-Coq](https://github.com/coq-community/docker-coq/wiki) provides an opam2 environment with Coq pre-built (and `sudo apt-get` available);
-* Coq is pre-built using four different compilers, the recommended version being 4.07.1+flambda, while the Nix setup provides only one Coq pre-built with OCaml 4.06.1;
-* Docker-Coq may be more easy to setup for projects built on GitLab CI, given its native Docker support, while Travis CI is more "Docker-agnostic" (in particular, the configuration file template [docker-coq-gitlab-ci-demo-1/.gitlab-ci.yml](https://gitlab.com/erikmd/docker-coq-gitlab-ci-demo-1/blob/master/.gitlab-ci.yml) appears to be less cumbersome than its Travis CI counterpart [docker-coq-travis-ci-demo-1/.travis-ci.yml](https://github.com/erikmd/docker-coq-travis-ci-demo-1/blob/master/.travis.yml))
+* Coq is pre-built using four different compilers, the recommended version being 4.07.1+flambda.
