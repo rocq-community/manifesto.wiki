@@ -16,9 +16,9 @@ The changelog of reduction-effects is too small to be used as an example, but Ka
 ## Automate the release process (cf. [#49](https://github.com/coq-community/manifesto/issues/49))
 
 We should simplify the release process before Coq 8.11.
-The solution is probably to use Dune and dune-release.
+~~The solution is probably to use Dune and dune-release.~~ (probably not for a while)
 
-## Generation of templates (cf. [#67](https://github.com/coq-community/manifesto/issues/67))
+## ~~Generation of templates (cf. [#67](https://github.com/coq-community/manifesto/issues/67))~~ (there is `generate.sh` now)
 
 Goal: provide a convenient and easy way to use coq-community templates in a coq-community project.
 
@@ -37,7 +37,7 @@ This is something that we could do.
 To avoid depending on Coq, the "source" archive would include the extracted OCaml files.
 This could probably be done using Dune (and a fallback rule) and dune-release.
 
-## CI: explore GitHub Actions
+## ~~CI: explore GitHub Actions~~ (done)
 
 GitHub built their own CI/CD solution called Actions.
 It is in fact more powerful than just CI and can automate many things.
