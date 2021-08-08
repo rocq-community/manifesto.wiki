@@ -11,13 +11,12 @@ The recommended project directory structure is as follows:
 │       ├── action-foo.yml
 │       └── action-bar.yml
 ├── CHANGELOG.md
-├── LICENSE.md
+├── LICENSE
 ├── Makefile
 ├── Makefile.coq.local
 ├── README.md
 ├── _CoqProject
 ├── coq-project-name.opam
-├── default.nix
 ├── dune-project
 ├── meta.yml
 └── theories
@@ -59,7 +58,7 @@ This file documents the project's changes during development/maintenance. We
 recommend following the recommendations in [keep a changelog](https://keepachangelog.com/en/1.0.0).
 One might find helpful the following online commit message [linter tool](https://commitlint.io).
 
-### `LICENSE.md`
+### `LICENSE`
 
 The project's open source license. We recommend using either [MIT][mit] or [MPL-2.0][mpl2]
 licenses, see [our FAQ][faq] for more detail.
@@ -158,14 +157,6 @@ tends to be copied into several places, we recommend to keep it in the
 To learn how to publish a package on opam please check out [this page][opam-packaging].
 
 [opam-packaging]: https://coq.inria.fr/opam-packaging.html
-
-### `default.nix`
-
-The `default.nix` file has the same kind of dependency and build information as
-the `coq-project-name.opam` and is used by [Nix][nix] users or in the Nix-based
-CI.
-
-[nix]: https://nixos.org
 
 ### `dune-project` and `theories/dune`
 
