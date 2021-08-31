@@ -23,6 +23,9 @@ In this case, follow these steps:
 
 [`ref.yml`]: https://github.com/coq-community/templates/blob/master/ref.yml
 
+2. Clone the [templates][] repository next to your project (`git clone https://github.com/coq-community/templates`).
+3. Generate a CI configuration with the following command `../templates/generate.sh .github/workflows/nix-action.yml`.
+
 ### Examples
 
 These are real world extracts from `meta.yml` files.
@@ -112,7 +115,7 @@ The respective advantages of the two setups are summarized below.
 ### Advantages of Nix CI
 
 * Beyond the ability to perform automated testing against stable releases and the latest `master` version of Coq, Nix allows one to [pin the tested development version](https://github.com/coq-community/manifesto/wiki/Continuous-Integration-with-Nix#pinning-the-tested-development-version) or to use any unmerged branch or pull request.
-* Everything that is uploaded to Cachix is only built once.
+* Everything that is uploaded to Cachix is only built once. This means that you can check out locally a PR (with `git fetch pull/XX/merge`) and quickly fetch the build output instead of rebuilding it by running `nix-build`. When using the [Coq Nix Toolbox][], you can also use the `cachedMake` command.
 
 ### Advantages of Docker-Coq CI
 
