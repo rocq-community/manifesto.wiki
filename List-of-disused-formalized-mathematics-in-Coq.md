@@ -4,11 +4,7 @@ A lot of mathematics has been formalized in Coq, but unless it ends up in a main
 
 This is an attempt at a list of such disused formalizations of mathematics in Coq. The hope is that it will lead to better preservation and maintainance of such code. See also the corresponding [coq-community issue](https://github.com/coq-community/manifesto/issues/111).
 
-- Proofs of transcendence for e and pi (2015): [paper](https://arxiv.org/abs/1512.02791), [code](https://github.com/Sobernard/Lindemann)
-- Feuerbach's Theorem: [website](http://www-sop.inria.fr/marelle/CertiGeo/feuerbach.html)
-- Product of Segments of Chords: [website](http://www-sop.inria.fr/marelle/CertiGeo/chords.html)
-- Correctness of the AKS prime algorithm (2008): [paper](http://flaviomoura.info/files/sbmf08.pdf), [code](http://flaviomoura.info/files/aks.tar.gz)
-- Lindemann-Weierstrass theorem: [code](https://github.com/Sobernard/Lindemann), [paper](https://hal.inria.fr/hal-01647563/document)
+- Proofs of transcendence for e and pi, and Lindemann-Weierstrass theorem (2015): [paper 1](https://arxiv.org/abs/1512.02791), [paper 2](https://hal.inria.fr/hal-01647563/document), [code](https://github.com/Sobernard/Lindemann)
 - Quadratic reciprocity: [code](https://github.com/Ekdohibs/coq-proofs)
 - Certificates for Gröbner bases: [code](http://www-sop.inria.fr/marelle/Loic.Pottier/gb-keappa.tgz), [paper](https://arxiv.org/abs/1007.3615)
 - Homology and Persistent Homology: [code](https://wiki.portal.chalmers.se/cse/uploads/ForMath/persistent_homology.tar.gz), [paper](https://arxiv.org/abs/1209.1905)
