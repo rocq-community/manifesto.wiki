@@ -116,6 +116,7 @@ The respective advantages of the two setups are summarized below.
 
 * Beyond the ability to perform automated testing against stable releases and the latest `master` version of Coq, Nix allows one to [pin the tested development version](https://github.com/coq-community/manifesto/wiki/Continuous-Integration-with-Nix#pinning-the-tested-development-version) or to use any unmerged branch or pull request.
 * Everything that is uploaded to Cachix is only built once. This means that you can check out locally a PR (with `git fetch pull/XX/merge`) and quickly fetch the build output instead of rebuilding it by running `nix-build`. When using the [Coq Nix Toolbox][], you can also use the `cachedMake` command.
+* The Coq Nix Toolbox supports compatibility testing with reverse dependencies out of the box.
 
 ### Advantages of Docker-Coq CI
 
