@@ -121,4 +121,4 @@ The respective advantages of the two setups are summarized below.
 ### Advantages of Docker-Coq CI
 
 * [Docker-Coq](https://github.com/coq-community/docker-coq/wiki) provides an opam2 environment with Coq pre-built (and `sudo apt-get` available);
-* Coq is pre-built using four different compilers, the recommended version being 4.07.1+flambda.
+* Coq is pre-built using four different compilers, the recommended version being 4.13.1+flambda.
