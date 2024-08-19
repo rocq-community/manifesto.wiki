@@ -114,11 +114,12 @@ The respective advantages of the two setups are summarized below.
 
 ### Advantages of Nix CI
 
-* Beyond the ability to perform automated testing against stable releases and the latest `master` version of Coq, Nix allows one to [pin the tested development version](https://github.com/coq-community/manifesto/wiki/Continuous-Integration-with-Nix#pinning-the-tested-development-version) or to use any unmerged branch or pull request.
+* Beyond the ability to perform automated testing against stable releases and the last `master` version of Coq, Nix allows one to [pin the tested development version](https://github.com/coq-community/manifesto/wiki/Continuous-Integration-with-Nix#pinning-the-tested-development-version) or to use any unmerged branch or pull request.
 * Everything that is uploaded to Cachix is only built once. This means that you can check out locally a PR (with `git fetch pull/XX/merge`) and quickly fetch the build output instead of rebuilding it by running `nix-build`. When using the [Coq Nix Toolbox][], you can also use the `cachedMake` command.
 * The Coq Nix Toolbox supports compatibility testing with reverse dependencies out of the box.
 
 ### Advantages of Docker-Coq CI
 
 * [Docker-Coq](https://github.com/coq-community/docker-coq/wiki) provides an opam2 environment with Coq pre-built (and `sudo apt-get` available);
-* Coq is pre-built using four different compilers, the recommended version being 4.13.1+flambda.
+* Beyond the ability to perform automated testing many Coq releases (⩾ 8.4), the Docker image `coqorg/coq:dev` is automatically rebuilt after each push in the `master` branch of Coq (while caching Coq `master` is not automatic with Nix but on demand, when CI builds external projects that rely on Coq)
+* Coq is pre-built using four different compilers, the [default version](https://github.com/coq-community/docker-coq/wiki#ocaml-versions-policy) being 4.13.1+flambda.
