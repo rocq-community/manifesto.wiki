@@ -122,4 +122,4 @@ The respective advantages of the two setups are summarized below.
 
 * [Docker-Coq](https://github.com/coq-community/docker-coq/wiki) provides an opam2 environment with Coq pre-built (and `sudo apt-get` available);
 * Beyond the ability to perform automated testing many Coq releases (⩾ 8.4), the Docker image `coqorg/coq:dev` is automatically rebuilt after each push in the `master` branch of Coq (while caching Coq `master` is not automatic with Nix but on demand, when CI builds external projects that rely on Coq)
-* Coq is pre-built using four different compilers, the [default version](https://github.com/coq-community/docker-coq/wiki#ocaml-versions-policy) being 4.13.1+flambda.
+* Coq is pre-built using [docker-keeper](https://gitlab.com/erikmd/docker-keeper) in GitLab CI, to provide each release of Coq with [four different OCaml compilers](https://github.com/coq-community/docker-coq/wiki#ocaml-versions-policy), the default version being 4.13.1+flambda.
